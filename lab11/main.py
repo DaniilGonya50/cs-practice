@@ -47,3 +47,36 @@ ax.set_ylabel("Число студентов")
 ax.grid(axis="y")
 fig.savefig(charts / "03_travel_time.png")
 plt.close(fig)
+
+# Задание 4. Подготовка и тест
+study_hours = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+test_score = [42, 47, 51, 56, 58, 64, 67, 71, 74, 81]
+
+fig, ax = plt.subplots()
+ax.scatter(study_hours, test_score, s=70, alpha=0.7)
+ax.set_title("Подготовка и результат теста")
+ax.set_xlabel("Подготовка, часы")
+ax.set_ylabel("Баллы")
+fig.savefig(charts / "04_study_score.png")
+plt.close(fig)
+
+# Задание 5. Две панели
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o")
+axes[0].set_title("Посещения библиотеки")
+axes[0].set_xlabel("День недели")
+axes[0].set_ylabel("Посетители, чел.")
+axes[0].grid(True)
+
+bars = axes[1].bar(courses, students)
+axes[1].bar_label(bars)
+axes[1].set_title("Запись на факультативы")
+axes[1].set_xlabel("Факультатив")
+axes[1].set_ylabel("Студенты, чел.")
+axes[1].set_ylim(0, 40)
+
+fig.suptitle("Данные студенческого кампуса")
+fig.tight_layout()
+fig.savefig(charts / "05_two_panels.png")
+plt.close(fig)
