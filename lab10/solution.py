@@ -1,0 +1,17 @@
+import numpy as np
+
+
+def make_table(rows: int, columns: int) -> list[list[int]]:
+    """Создаёт таблицу размера rows x columns с числами по порядку."""
+    return np.arange(rows * columns).reshape(rows, columns).tolist()
+
+
+def rectangle(
+    matrix: list[list[float]],
+    row_start: int,
+    row_stop: int,
+    column_start: int,
+    column_stop: int
+) -> list[list[float]]:
+    """Возвращает прямоугольный срез матрицы."""
+    return np.array(matrix)[row_start:row_stop, column_start:column_stop].tolist()
