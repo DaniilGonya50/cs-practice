@@ -45,3 +45,28 @@ def matrix_multiply(
 ) -> list[list[float]]:
     """Выполняет матричное умножение left @ right."""
     return (np.array(left) @ np.array(right)).tolist()
+
+
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    """Возвращает транспонированную матрицу."""
+    return np.array(matrix).T.tolist()
+
+
+def solve_system(
+    matrix: list[list[float]],
+    vector: list[float]
+) -> list[float]:
+    """Решает систему линейных уравнений matrix @ x = vector."""
+    result = np.linalg.solve(np.array(matrix), np.array(vector))
+    return np.round(result, 6).tolist()
+
+
+def tensor_channel_mean(tensor: list) -> list:
+    """Усредняет последнюю ось тензора."""
+    return np.mean(np.array(tensor), axis=-1).tolist()
+
+
+def point_distance(first: list[float], second: list[float]) -> float:
+    """Вычисляет евклидово расстояние между двумя векторами."""
+    distance = np.linalg.norm(np.array(first) - np.array(second))
+    return round(float(distance), 6)
